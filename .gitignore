@@ -1,0 +1,13 @@
+# Built public installer packages and binaries (publish via GitHub Releases)
+/dist/
+*.exe
+*.zip
+*.msi
+*.pqc-update
+*.pqc-id
+*.pqc-share
+*.key
+share_*.json
+*.tmp
+.DS_Store
+Thumbs.db
