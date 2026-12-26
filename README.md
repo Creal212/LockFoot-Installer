@@ -1,31 +1,47 @@
-# LockFoot Public Offline Installer Distribution
+# LockFoot
 
-This repository hosts the public installation scripts, offline integrity verification documentation, and reproducible Windows release packaging pipeline for **LockFoot (Sovereign PQC)**, engineered in the companion source repository at https://github.com/Creal212/PQC-Tool.
+**Private, Offline Desktop Encryption Built for the Post Quantum Era**
 
-## Distribution Architecture
+LockFoot is a standalone local desktop vault designed to protect sensitive files, folders, and business databases directly on your own trusted computer. Engineered around modern NIST post quantum cryptography standards, LockFoot defends long term records against both current cyber threats and future quantum decryption attacks while remaining effortless for everyday people and organizations to use.
 
-Keeping compiled public installers separated from active Rust source engineering allows clinics, hospitals, law firms, financial custodians, and individual workstation owners to download signed offline release archives cleanly through GitHub Releases without pulling development history or build toolchains. Every public Windows release archive includes the standalone `spqc.exe` appliance binary, zero administrator local installation and removal scripts, open wire and compliance documentation, a `SHA384SUMS.txt` digest file, and optional ML-DSA-87 signed `.pqc-update` bundles for air gapped workstation upgrades.
+## What This Repository Is For
 
-| Component | Path | Purpose |
-| :--- | :--- | :--- |
-| Windows Workstation Installer | `installer/install-lockfoot.cmd` | Installs `spqc.exe` into `%LOCALAPPDATA%\LockFoot\bin`, executes the hardware `VirtualLock` and FIPS 203 and 204 self test, and creates the local `127.0.0.1` console launcher |
-| Safe Binary Uninstaller | `installer/uninstall-lockfoot.cmd` | Removes installed binaries and desktop shortcuts while preserving encrypted user vaults intact |
-| Release Packager Pipeline | `scripts/build-public-installer.ps1` | Builds or imports `spqc.exe` from a local `PQC-Tool` checkout, gates on `spqc.exe selftest`, generates `SHA384SUMS.txt`, builds the distributable `.zip` installer, and optionally signs an offline `.pqc-update` release bundle |
+This is the official public distribution hub for verified **LockFoot** offline desktop application installers, release integrity checksums, and independent offline verification guides. Keeping public installers in a dedicated, clean distribution channel allows businesses, institutions, and everyday users to download and verify official releases directly without navigating developer tools or source repositories.
 
-## Packaging a Public Windows Release
+## Release Status
 
-Run the packager script from Windows PowerShell against your local `PQC-Tool` checkout to generate a release archive ready for upload to GitHub Releases:
+**Upcoming Official Desktop Installer**
 
-```powershell
-.\scripts\build-public-installer.ps1 -SourceRepoPath ..\sovereign-pqc -Version 0.2.0
-```
+The first public native Windows desktop application installer for LockFoot is currently completing final security hardening, reproducible packaging, and verification testing. Early prototypes are intentionally held back until every release gate is complete. Once finalized, the signed standalone desktop installer and its public SHA 384 integrity digests will be published directly in the **Releases** section of this repository.
 
-To also emit an ML-DSA signed offline `.pqc-update` bundle and public release authority `.pqc-id` card for air gapped fleets, supply your signing authority vault directory and passphrase:
+## Why Organizations and Individuals Choose LockFoot
 
-```powershell
-.\scripts\build-public-installer.ps1 -SourceRepoPath ..\sovereign-pqc -Version 0.2.0 -ReleaseSeq 2 -SigningVault C:\SecureReleaseAuthority\vault -SigningPassphrase "<AuthorityPassphrase>"
-```
+**One Hundred Percent Local Ownership**
+Your data never leaves your machine. LockFoot requires no cloud account, sends zero telemetry, and connects to no external servers. Every encryption, decryption, and recovery operation happens locally on your own workstation, keeping your business insulated from cloud breaches, third party outages, and subscription lock in.
 
-## Offline Air Gap Verification
+**Protection Against Harvest Now, Decrypt Later Threats**
+Sensitive medical charts, legal case files, financial archives, and intellectual property often need to remain confidential for decades. LockFoot secures data with hybrid post quantum encryption combining proven modern symmetric cryptography with NIST standardized lattice key encapsulation and digital signatures, protecting archives stored today against tomorrow's quantum breakthroughs.
 
-Before executing any downloaded installer or update archive on a sensitive or disconnected workstation, verify the SHA-384 digest in PowerShell (`Get-FileHash -Algorithm SHA384`) against `SHA384SUMS.txt`, and for `.pqc-update` bundles verify the detached ML-DSA signature and monotonic anti rollback sequence number using `spqc.exe update verify --bundle <file.pqc-update> --authority-card <release_authority.pqc-id> --min-seq <seq>`.
+**Built for Both Everyday Users and Security Teams**
+LockFoot replaces intimidating cryptographic complexity with a calm, human friendly desktop workspace. Everyday users enjoy straightforward folder locking, visual identity verification cards, and clear paper recovery sheets, while IT administrators and compliance officers can switch into Specialist view for deep technical inspection, audit trails, and organizational custody controls.
+
+**Resilient Long Term Archival**
+Designed for real world hardware that ages over time, LockFoot includes built in error correction parity to recover from storage media wear, streaming deduplication that handles large archives without exhausting memory, hardware assisted memory locking to keep active keys out of disk swap files, and cryptographic shredding when records reach the end of their retention lifecycle.
+
+## Who LockFoot Is Built For
+
+**Healthcare Clinics and Medical Practices**
+Safeguard patient records, imaging archives, and local clinic databases entirely on site with clear audit logs and multi custodian recovery options.
+
+**Law Firms, Accounting Practices, and Advisory Businesses**
+Protect client privilege, contracts, tax filings, and confidential transactions with verifiable recipient identity cards and tamper evident signatures.
+
+**Public Agencies, Research Labs, and Enterprise Teams**
+Deploy cleanly on disconnected and air gapped workstations with zero internet requirement, multi person quorum unlocking so no single individual holds sole access, and cryptographically signed offline updates.
+
+**Everyday Individuals and Families**
+Keep personal documents, financial backups, family records, and private folders locked safely on your home computer with simple passphrase access and printable recovery backup sheets.
+
+## Independent Offline Verification
+
+Trust should always be verifiable. Every official LockFoot desktop installer released through this repository will ship with published SHA 384 verification digests and detached post quantum release signatures, enabling any individual or IT security team to independently confirm authenticity before installing on a sensitive workstation.
